@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آلتي الحاسبة</title>
+
+<style>
+body {
+    background: #101827;
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.calculator {
+    background: #202d40;
+    padding: 20px;
+    border-radius: 20px;
+    width: 280px;
+}
+
+h2 {
+    color: white;
+    text-align: center;
+}
+
+#display {
+    width: 100%;
+    box-sizing: border-box;
+    height: 65px;
+    background: #101827;
+    color: white;
+    font-size: 28px;
+    text-align: right;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+button {
+    height: 55px;
+    border: none;
+    border-radius: 10px;
+    background: #34445c;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+button:active {
+    background: #526987;
+}
+
+.operator {
+    background: #168bce;
+}
+
+.clear {
+    background: #e34b4b;
+}
+
+.equal {
+    background: #20a66b;
+    grid-column: span 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <h2>🧮 الآلة الحاسبة</h2>
+
+    <input id="display" readonly>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">AC</button>
+        <button onclick="deleteLast()">⌫</button>
+        <button class="operator" onclick="add('/')">÷</button>
+        <button class="operator" onclick="add('*')">×</button>
+
+        <button onclick="add('7')">7</button>
+        <button onclick="add('8')">8</button>
+        <button onclick="add('9')">9</button>
+        <button class="operator" onclick="add('-')">−</button>
+
+        <button onclick="add('4')">4</button>
+        <button onclick="add('5')">5</button>
+        <button onclick="add('6')">6</button>
+        <button class="operator" onclick="add('+')">+</button>
+
+        <button onclick="add('1')">1</button>
+        <button onclick="add('2')">2</button>
+        <button onclick="add('3')">3</button>
+        <button onclick="add('0')">0</button>
+
+        <button onclick="add('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+function add(value) {
+    display.value += value;
+}
+
+function clearDisplay() {
+    display.value = "";
+}
+
+function deleteLast() {
+    display.value = display.value.slice(0, -1);
+}
+
+function calculate() {
+    try {
+        if (!/^[0-9+\-*/.() ]+$/.test(display.value)) {
+            throw new Error();
+        }
+        const result = Function('"use strict"; return (' + display.value + ')')();
+        if (!Number.isFinite(result)) throw new Error();
+        display.value = result;
+    } catch {
+        display.value = "خطأ";
+    }
+}
+</script>
+
+</body>
+</html>
